@@ -1,6 +1,6 @@
 # Project SHA-NET
 
-**Mining ASICs for Low-Cost Language Models** · v0.1 · Research prototype · 2026-12-13
+**Mining ASICs for Low-Cost Language Models** · v0.2 · Research prototype · 2026-12-13
 
 ## Mission / 研究目的
 
@@ -16,7 +16,14 @@ Reuse retired Bitcoin mining ASICs to reduce the end-to-end cost of training and
 - Reproducible training/evaluation and unit tests. See results/REPORT.md.
 - No actual ASIC acceleration, low-bit execution, energy measurement or LLM-scale quality claim yet.
 
-Each byte has one fixed route through four layers. Only one FFN expert per layer is evaluated per token. The SHA mode uses a toy 8-zero-bit reporting condition, not a chip-accurate BM1366 model. Routes are prepared on CPU; attention, learning and inference remain on CPU. The experiment is local and does not submit mining jobs to a network.
+In v0.1 each byte has one fixed route through four layers. In v0.2 the previous and current byte determine a context bucket, and the model uses either a fixed path or a learned choice among four paths. Only one FFN expert per layer is evaluated per token. The SHA mode uses a toy 8-zero-bit reporting condition, not a chip-accurate BM1366 model. Routes are prepared on CPU; attention, learning and inference remain on CPU. The experiment is local and does not submit mining jobs to a network.
+
+## Benchmark results
+
+- [v0.1: initial sparse model](results/REPORT.md) · [raw data](results/benchmark.json)
+- [v0.2: context-conditioned paths](results/PATH_REPORT.md) · [raw data](results/path_benchmark.json)
+
+v0.2 completed 20 CPU-only training runs (four modes × five seeds). Median held-out byte perplexity: SHA fixed 17.0124, PRNG fixed 16.4176, SHA learned 19.0131, PRNG learned 18.9609. Lower is better. No SHA-specific advantage was demonstrated. The hardware hypothesis remains untested.
 
 ## Reproduce
 
@@ -27,6 +34,7 @@ Python 3.13.5 and PyTorch 2.10.0+cpu were used.
     pip install -r requirements.txt
     python -m unittest discover -s tests -v
     python -m experiments.train --steps 120 --seeds 0 1 2 3 4 --output results/local.json
+    python -m experiments.path_train --steps 120 --seeds 0 1 2 3 4 --output results/path_reproduction.json
 
 By default the corpus uses installed CPython standard-library docstrings with a file-path-hash split. The raw corpus is not redistributed. Matching corpus hashes require matching installed files. Supply a UTF-8 text file with --corpus for an alternative experiment.
 
