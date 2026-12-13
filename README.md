@@ -1,6 +1,6 @@
 # Project SHA-NET
 
-**Mining ASICs for Low-Cost Language Models** · v0.2 · Research prototype · 2026-12-13
+**Mining ASICs for Low-Cost Language Models** · v0.3 · Research prototype · 2026-12-13
 
 ## Mission / 研究目的
 
@@ -25,6 +25,10 @@ In v0.1 each byte has one fixed route through four layers. In v0.2 the previous 
 
 v0.2 completed 20 CPU-only training runs (four modes × five seeds). Median held-out byte perplexity: SHA fixed 17.0124, PRNG fixed 16.4176, SHA learned 19.0131, PRNG learned 18.9609. Lower is better. No SHA-specific advantage was demonstrated. The hardware hypothesis remains untested.
 
+- [v0.3: architecture and hardware sensitivity sweep](results/SWEEP_REPORT.md) · [57 CPU runs](results/sweep_runs.csv)
+
+v0.3 screens nine architectures (16 combinations, 48 runs) and confirms selected configurations on three new seeds (9 runs). Median test byte perplexity: 4-layer SHA 21.3348, matched PRNG 20.9385, 8-layer dense 24.1092. These short-budget runs are not directly comparable to v0.2. The analytical hardware grid contains 11,664 scenarios; no device measurements or ASIC-specific acceleration claim.
+
 ## Reproduce
 
 Python 3.13.5 and PyTorch 2.10.0+cpu were used.
@@ -37,6 +41,11 @@ Python 3.13.5 and PyTorch 2.10.0+cpu were used.
     python -m experiments.path_train --steps 120 --seeds 0 1 2 3 4 --output results/path_reproduction.json
 
 By default the corpus uses installed CPython standard-library docstrings with a file-path-hash split. The raw corpus is not redistributed. Matching corpus hashes require matching installed files. Supply a UTF-8 text file with --corpus for an alternative experiment.
+
+Run the architecture and hardware sensitivity experiments:
+
+    python -m experiments.sweep
+    python -m experiments.hardware_scenarios
 
 ## Evaluation
 
