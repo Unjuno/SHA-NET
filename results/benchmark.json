@@ -1,0 +1,393 @@
+{
+  "config": {
+    "steps": 120,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "modes": [
+      "sha",
+      "prng",
+      "dense"
+    ],
+    "threads": 2,
+    "depth": 4,
+    "width": 48,
+    "hidden": 64,
+    "context": 32,
+    "batch": 16,
+    "zero_bits": 8,
+    "lr": 0.003,
+    "corpus": null,
+    "output": "results/benchmark.json"
+  },
+  "data": {
+    "source": "installed CPython stdlib docstrings (path-hash split)",
+    "files": {
+      "train": 361,
+      "val": 47,
+      "test": 51
+    },
+    "bytes": {
+      "train": 1192904,
+      "val": 220997,
+      "test": 135768
+    },
+    "sha256": {
+      "train": "f5e6b06b5a74156cada09e97bf88ded6641442c283555b4764a99fca5ff5d447",
+      "val": "ae86553343d94af8be7605f024308cd4d3b7f57f5c12f77dc9bca278c9c0e2b0",
+      "test": "502b4bc55fa49b7bb97f16bf0e6b076208d7f633e57f92c24f763e5bdb196549"
+    }
+  },
+  "environment": {
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+    "torch": "2.10.0+cpu",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "threads": 2,
+    "clock": "not measured",
+    "device": "cpu"
+  },
+  "runs": [
+    {
+      "mode": "sha",
+      "seed": 0,
+      "params": 151648,
+      "train_seconds": 2.369106992000013,
+      "train_bytes_per_second": 25933.822409654877,
+      "last_train_loss": 2.8693087100982666,
+      "sha_trials": 65207,
+      "route_seconds": 0.0757993180000085,
+      "val": {
+        "loss_nats": 2.8794631510972977,
+        "perplexity": 17.8047121732408,
+        "accuracy": 0.2398681640625,
+        "bytes": 8192
+      },
+      "test": {
+        "loss_nats": 2.8903909474611282,
+        "perplexity": 18.00034541548352,
+        "accuracy": 0.2275390625,
+        "bytes": 8192
+      }
+    },
+    {
+      "mode": "prng",
+      "seed": 0,
+      "params": 151648,
+      "train_seconds": 2.2067245230000196,
+      "train_bytes_per_second": 27842.170311531656,
+      "last_train_loss": 2.8607707023620605,
+      "sha_trials": 0,
+      "route_seconds": 0.00019899000000123124,
+      "val": {
+        "loss_nats": 2.8669890463352203,
+        "perplexity": 17.583993822283905,
+        "accuracy": 0.232421875,
+        "bytes": 8192
+      },
+      "test": {
+        "loss_nats": 2.8679429292678833,
+        "perplexity": 17.60077489619662,
+        "accuracy": 0.228515625,
+        "bytes": 8192
+      }
+    },
+    {
+      "mode": "dense",
+      "seed": 0,
+      "params": 76576,
+      "train_seconds": 1.4149943080000185,
+      "train_bytes_per_second": 43420.66936427507,
+      "last_train_loss": 3.016719102859497,
+      "sha_trials": 0,
+      "route_seconds": 5.712699999094184e-05,
+      "val": {
+        "loss_nats": 3.0053918212652206,
+        "perplexity": 20.194127034453913,
+        "accuracy": 0.2103271484375,
+        "bytes": 8192
+      },
+      "test": {
+        "loss_nats": 3.0189398676156998,
+        "perplexity": 20.4695797130977,
+        "accuracy": 0.208740234375,
+        "bytes": 8192
+      }
+    },
+    {
+      "mode": "sha",
+      "seed": 1,
+      "params": 151648,
+      "train_seconds": 2.4668428420000055,
+      "train_bytes_per_second": 24906.329237490947,
+      "last_train_loss": 3.064438581466675,
+      "sha_trials": 66840,
+      "route_seconds": 0.07383216799999559,
+      "val": {
+        "loss_nats": 2.8438374549150467,
+        "perplexity": 17.18157270098668,
+        "accuracy": 0.2413330078125,
+        "bytes": 8192
+      },
+      "test": {
+        "loss_nats": 2.856208771467209,
+        "perplexity": 17.395451629869942,
+        "accuracy": 0.24072265625,
+        "bytes": 8192
+      }
+    },
+    {
+      "mode": "prng",
+      "seed": 1,
+      "params": 151648,
+      "train_seconds": 2.4315590339999744,
+      "train_bytes_per_second": 25267.739397192297,
+      "last_train_loss": 3.0388317108154297,
+      "sha_trials": 0,
+      "route_seconds": 0.0001886340000112341,
+      "val": {
+        "loss_nats": 2.8576855659484863,
+        "perplexity": 17.42116011523857,
+        "accuracy": 0.2225341796875,
+        "bytes": 8192
+      },
+      "test": {
+        "loss_nats": 2.872693657875061,
+        "perplexity": 17.68459033556847,
+        "accuracy": 0.2235107421875,
+        "bytes": 8192
+      }
+    },
+    {
+      "mode": "dense",
+      "seed": 1,
+      "params": 76576,
+      "train_seconds": 1.5071499619999997,
+      "train_bytes_per_second": 40765.684602790716,
+      "last_train_loss": 3.15733003616333,
+      "sha_trials": 0,
+      "route_seconds": 4.706100000362312e-05,
+      "val": {
+        "loss_nats": 2.950695112347603,
+        "perplexity": 19.119239129469154,
+        "accuracy": 0.227294921875,
+        "bytes": 8192
+      },
+      "test": {
+        "loss_nats": 2.9639136493206024,
+        "perplexity": 19.373645232690315,
+        "accuracy": 0.2296142578125,
+        "bytes": 8192
+      }
+    },
+    {
+      "mode": "sha",
+      "seed": 2,
+      "params": 151648,
+      "train_seconds": 2.482982614000008,
+      "train_bytes_per_second": 24744.434235494733,
+      "last_train_loss": 2.786994218826294,
+      "sha_trials": 69532,
+      "route_seconds": 0.08149580500000297,
+      "val": {
+        "loss_nats": 2.8618969470262527,
+        "perplexity": 17.49468196490025,
+        "accuracy": 0.2408447265625,
+        "bytes": 8192
+      },
+      "test": {
+        "loss_nats": 2.8974192291498184,
+        "perplexity": 18.12730253615523,
+        "accuracy": 0.2254638671875,
+        "bytes": 8192
+      }
+    },
+    {
+      "mode": "prng",
+      "seed": 2,
+      "params": 151648,
+      "train_seconds": 2.3334354830000166,
+      "train_bytes_per_second": 26330.2758733268,
+      "last_train_loss": 2.7571117877960205,
+      "sha_trials": 0,
+      "route_seconds": 0.0001353239999843936,
+      "val": {
+        "loss_nats": 2.845746085047722,
+        "perplexity": 17.21439728339944,
+        "accuracy": 0.2535400390625,
+        "bytes": 8192
+      },
+      "test": {
+        "loss_nats": 2.8816987425088882,
+        "perplexity": 17.844560760844747,
+        "accuracy": 0.236328125,
+        "bytes": 8192
+      }
+    },
+    {
+      "mode": "dense",
+      "seed": 2,
+      "params": 76576,
+      "train_seconds": 1.5290440789999877,
+      "train_bytes_per_second": 40181.96783455874,
+      "last_train_loss": 2.94064998626709,
+      "sha_trials": 0,
+      "route_seconds": 5.948999998395266e-05,
+      "val": {
+        "loss_nats": 2.955061838030815,
+        "perplexity": 19.202910153268306,
+        "accuracy": 0.2386474609375,
+        "bytes": 8192
+      },
+      "test": {
+        "loss_nats": 2.994789183139801,
+        "perplexity": 19.98114708311614,
+        "accuracy": 0.226318359375,
+        "bytes": 8192
+      }
+    },
+    {
+      "mode": "sha",
+      "seed": 3,
+      "params": 151648,
+      "train_seconds": 2.340840283999995,
+      "train_bytes_per_second": 26246.985076236037,
+      "last_train_loss": 3.0554709434509277,
+      "sha_trials": 66392,
+      "route_seconds": 0.08029082299998436,
+      "val": {
+        "loss_nats": 2.8708544075489044,
+        "perplexity": 17.652093840781024,
+        "accuracy": 0.2421875,
+        "bytes": 8192
+      },
+      "test": {
+        "loss_nats": 2.8830435425043106,
+        "perplexity": 17.868574269138158,
+        "accuracy": 0.2369384765625,
+        "bytes": 8192
+      }
+    },
+    {
+      "mode": "prng",
+      "seed": 3,
+      "params": 151648,
+      "train_seconds": 2.361474745999999,
+      "train_bytes_per_second": 26017.640080238245,
+      "last_train_loss": 3.082421064376831,
+      "sha_trials": 0,
+      "route_seconds": 0.00016721199997959957,
+      "val": {
+        "loss_nats": 2.8734626471996307,
+        "perplexity": 17.69819482692981,
+        "accuracy": 0.244140625,
+        "bytes": 8192
+      },
+      "test": {
+        "loss_nats": 2.872115671634674,
+        "perplexity": 17.674371839047296,
+        "accuracy": 0.24072265625,
+        "bytes": 8192
+      }
+    },
+    {
+      "mode": "dense",
+      "seed": 3,
+      "params": 76576,
+      "train_seconds": 1.6409595749999824,
+      "train_bytes_per_second": 37441.507357060065,
+      "last_train_loss": 3.2583742141723633,
+      "sha_trials": 0,
+      "route_seconds": 5.8558000006314614e-05,
+      "val": {
+        "loss_nats": 2.9885252118110657,
+        "perplexity": 19.856376936951808,
+        "accuracy": 0.2337646484375,
+        "bytes": 8192
+      },
+      "test": {
+        "loss_nats": 3.0029914677143097,
+        "perplexity": 20.145712119621585,
+        "accuracy": 0.2293701171875,
+        "bytes": 8192
+      }
+    },
+    {
+      "mode": "sha",
+      "seed": 4,
+      "params": 151648,
+      "train_seconds": 2.452044738000012,
+      "train_bytes_per_second": 25056.63907670501,
+      "last_train_loss": 3.285998582839966,
+      "sha_trials": 66723,
+      "route_seconds": 0.09637089200001014,
+      "val": {
+        "loss_nats": 2.8458905071020126,
+        "perplexity": 17.21688360155375,
+        "accuracy": 0.2491455078125,
+        "bytes": 8192
+      },
+      "test": {
+        "loss_nats": 2.8921568989753723,
+        "perplexity": 18.032161237057693,
+        "accuracy": 0.2451171875,
+        "bytes": 8192
+      }
+    },
+    {
+      "mode": "prng",
+      "seed": 4,
+      "params": 151648,
+      "train_seconds": 2.346879149999978,
+      "train_bytes_per_second": 26179.447714638638,
+      "last_train_loss": 3.3302114009857178,
+      "sha_trials": 0,
+      "route_seconds": 0.0001357449999943583,
+      "val": {
+        "loss_nats": 2.8707683235406876,
+        "perplexity": 17.650574343192947,
+        "accuracy": 0.244384765625,
+        "bytes": 8192
+      },
+      "test": {
+        "loss_nats": 2.9009834975004196,
+        "perplexity": 18.19202838849697,
+        "accuracy": 0.2401123046875,
+        "bytes": 8192
+      }
+    },
+    {
+      "mode": "dense",
+      "seed": 4,
+      "params": 76576,
+      "train_seconds": 1.477818138999993,
+      "train_bytes_per_second": 41574.804354191445,
+      "last_train_loss": 3.3455679416656494,
+      "sha_trials": 0,
+      "route_seconds": 5.671499999948537e-05,
+      "val": {
+        "loss_nats": 2.9893848747015,
+        "perplexity": 19.873454066578592,
+        "accuracy": 0.23974609375,
+        "bytes": 8192
+      },
+      "test": {
+        "loss_nats": 3.029945820569992,
+        "perplexity": 20.696111255501958,
+        "accuracy": 0.2340087890625,
+        "bytes": 8192
+      }
+    }
+  ],
+  "limitations": [
+    "No real ASIC; 8-bit synthetic filter, not BM13xx 32-bit baseline",
+    "Routes precomputed per byte; no runtime ASIC queries",
+    "CPU training and inference; no energy measurement",
+    "Fixed routes are not learned routers; SHA sweep starts from seeded CPU-generated offsets",
+    "No large-scale or equal-quality hardware claim"
+  ]
+}
