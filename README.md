@@ -1,6 +1,6 @@
 # Project SHA-NET
 
-**Mining ASICs for Low-Cost Language Models** · v0.5 · Research prototype · 2026-12-14
+**Mining ASICs for Low-Cost Language Models** · v0.6 · Research prototype · 2026-12-14
 
 ## Mission / 研究目的
 
@@ -37,6 +37,10 @@ v0.4 uses a new deduplicated technical-docstring corpus and refreshes SHA/PRNG p
 
 v0.5 uses a fresh SciPy/pandas docstring corpus. Six architectures/conditions × five seeds. Shared weights reduce trainable parameters from 39,296 to 17,168 (56.3%) versus four independent blocks, but held-out quality is lower. Median test byte perplexity: SHA4 34.7170, PRNG4 34.7215, deterministic Uniform4 33.9160, Uniform8 34.4850, Unshared4 32.2886, Multi16 34.5239. The adaptive exit executes a median 8.1875 of 16 blocks; it is slower and less accurate than the fixed 8-block exit in this experiment. SHA-specific and hardware cost advantages remain unproven. All experiments are CPU-only and use a toy predicate.
 
+- [v0.6: binary residual LM and packed CPU inference](results/BINARY_REPORT.md) · [25 training runs](results/binary_runs.csv) · [packed timing samples](results/packed_timings.json)
+
+v0.6 compares SHA/PRNG/learned/dense binary networks and a floating-point control on a fresh technical-docstring corpus. SHA and PRNG binary median test byte perplexities are 21.5402 and 21.5924; the simpler dense binary baseline is better (20.6987). A width-64 CPU XNOR/popcount implementation matches all logits on 4,096 test contexts of the seed-0 PRNG model and accelerates its cached-FP32 PyTorch reference by 2.69–3.00x. This is CPU software optimization, not mining-ASIC acceleration. Real hardware and energy/cost advantages remain untested.
+
 ## Reproduce
 
 Python 3.13.5 and PyTorch 2.10.0+cpu were used.
@@ -65,6 +69,13 @@ Run v0.5 depth-sharing and conditional execution experiments:
     pip install scipy==1.17.0 pandas==2.2.3
     OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -m unittest discover -s tests -p test_depth_search.py -v
     OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -m experiments.depth_search --steps 100
+
+Run v0.6 binary LM and native CPU inference experiments (little-endian x86-64 with POPCNT and g++ required for native tests):
+
+    pip install matplotlib==3.10.8 networkx==3.6.1 statsmodels==0.14.6
+    OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -m experiments.binary_lm
+    OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -m experiments.packed_bench
+    OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -m unittest discover -s tests -p test_binary_lm.py -v
 
 ## Evaluation
 
