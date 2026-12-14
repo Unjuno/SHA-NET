@@ -1,6 +1,6 @@
 # Project SHA-NET
 
-**Mining ASICs for Low-Cost Language Models** · v0.4 · Research prototype · 2026-12-14
+**Mining ASICs for Low-Cost Language Models** · v0.5 · Research prototype · 2026-12-14
 
 ## Mission / 研究目的
 
@@ -33,6 +33,10 @@ v0.3 screens nine architectures (16 combinations, 48 runs) and confirms selected
 
 v0.4 uses a new deduplicated technical-docstring corpus and refreshes SHA/PRNG path banks during training. Median test byte perplexity: SHA four-candidate 28.5541, PRNG four-candidate 28.0054, SHA single-path 26.2918, PRNG single-path 26.1140, PRNG single-path with twice the training steps 21.0049. The four-candidate design did not improve quality at fixed steps. Even zero-cost offload of the measured SHA bank work yields only 1.158x median speedup in this toy four-candidate workload. Real hardware, cost and energy remain untested. The project mission is unchanged; results do not establish LLM-scale feasibility or rule out other architectures.
 
+- [v0.5: shared weights and conditional depth](results/DEPTH_REPORT.md) · [30 training runs](results/depth_runs.csv) · [exit evaluations](results/depth_exits.csv)
+
+v0.5 uses a fresh SciPy/pandas docstring corpus. Six architectures/conditions × five seeds. Shared weights reduce trainable parameters from 39,296 to 17,168 (56.3%) versus four independent blocks, but held-out quality is lower. Median test byte perplexity: SHA4 34.7170, PRNG4 34.7215, deterministic Uniform4 33.9160, Uniform8 34.4850, Unshared4 32.2886, Multi16 34.5239. The adaptive exit executes a median 8.1875 of 16 blocks; it is slower and less accurate than the fixed 8-block exit in this experiment. SHA-specific and hardware cost advantages remain unproven. All experiments are CPU-only and use a toy predicate.
+
 ## Reproduce
 
 Python 3.13.5 and PyTorch 2.10.0+cpu were used.
@@ -55,6 +59,12 @@ Run the v0.4 online experiment using the separate corpus:
 
     pip install numpy==2.3.5 scikit-learn==1.8.0 sympy==1.14.0
     OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -m experiments.online_paths --seeds 0 1 2 3 4
+
+Run v0.5 depth-sharing and conditional execution experiments:
+
+    pip install scipy==1.17.0 pandas==2.2.3
+    OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -m unittest discover -s tests -p test_depth_search.py -v
+    OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -m experiments.depth_search --steps 100
 
 ## Evaluation
 
