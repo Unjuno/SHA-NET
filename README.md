@@ -1,6 +1,6 @@
 # Project SHA-NET
 
-**Mining ASICs for Low-Cost Language Models** · v0.6 · Research prototype · 2026-12-14
+**Mining ASICs for Low-Cost Language Models** · v0.7 · Research prototype · 2026-12-14
 
 ## Mission / 研究目的
 
@@ -41,6 +41,10 @@ v0.5 uses a fresh SciPy/pandas docstring corpus. Six architectures/conditions ×
 
 v0.6 compares SHA/PRNG/learned/dense binary networks and a floating-point control on a fresh technical-docstring corpus. SHA and PRNG binary median test byte perplexities are 21.5402 and 21.5924; the simpler dense binary baseline is better (20.6987). A width-64 CPU XNOR/popcount implementation matches all logits on 4,096 test contexts of the seed-0 PRNG model and accelerates its cached-FP32 PyTorch reference by 2.69–3.00x. This is CPU software optimization, not mining-ASIC acceleration. Real hardware and energy/cost advantages remain untested.
 
+- [v0.7: nonce-activated sparse associative memory](results/HIT_MEMORY_REPORT.md) · [35 model fits](results/hit_memory_runs.csv) · [feature-generation measurements](results/hit_memory_features.csv) · [environment and data](results/hit_memory_meta.json)
+
+v0.7 uses actual synthetic SHA hits as sparse memory activations, with 3072 slots and six active per three-byte context. Five seeds, 35 model fits (20 neural, 15 count). Median held-out byte PPL: SHA neural 6.9207, PRNG neural 6.8939, compact SHA 7.7556, compact PRNG 7.7940, direct exact CSR n-gram 6.8531. Compact readout reduces trainable parameter payload by 92.14%, but no SHA-specific advantage is established. Cold and warm feature-generation timings are recorded separately. The tiny short-context task does not establish LLM-scale performance; no physical ASIC or energy measurement.
+
 ## Reproduce
 
 Python 3.13.5 and PyTorch 2.10.0+cpu were used.
@@ -76,6 +80,12 @@ Run v0.6 binary LM and native CPU inference experiments (little-endian x86-64 wi
     OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -m experiments.binary_lm
     OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -m experiments.packed_bench
     OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -m unittest discover -s tests -p test_binary_lm.py -v
+
+Run v0.7 sparse memory experiments:
+
+    pip install numpy==2.3.5 scipy==1.17.0 IPython==9.14.0 pydantic==2.13.5 jinja2==3.1.6 requests==2.32.5 httpx==0.28.1 starlette==0.50.0
+    OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -m unittest discover -s tests -p test_hit_memory.py -v
+    OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -m experiments.hit_memory
 
 ## Evaluation
 
