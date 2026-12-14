@@ -1,0 +1,56 @@
+{
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "train_n": 32768,
+    "eval_n": 4096,
+    "slots": 512,
+    "zero_bits": 8,
+    "epochs": 2,
+    "batch": 128,
+    "lr": 0.25,
+    "compact_lr": 0.04,
+    "alpha": 8.0,
+    "output": "results/hit_memory.json"
+  },
+  "data": {
+    "packages": {
+      "IPython": "9.14.0",
+      "pydantic": "2.13.5",
+      "jinja2": "3.1.6",
+      "requests": "2.32.5",
+      "httpx": "0.28.1",
+      "starlette": "0.50.0"
+    },
+    "files": {
+      "train": 251,
+      "val": 30,
+      "test": 31
+    },
+    "bytes": {
+      "train": 771376,
+      "val": 67308,
+      "test": 80301
+    },
+    "sha256": {
+      "train": "18703306578893e37359764db3b335cfa37d3b4950cee7bb97d9e810c232a017",
+      "val": "1f7581191cc3c50cbe13749f73b2ae4729efbada0b4b70c7571dfb2733477be9",
+      "test": "1e7bfa148e24f9f135150be079c3b6bc3a6ebf794ec7fc0ed81391a76d6808c7"
+    }
+  },
+  "environment": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "clock": "not measured",
+    "threads": 1,
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "torch": "2.10.0+cpu"
+  },
+  "execution_note": "Two sequential invocations (seeds 0\u20131, then 2\u20134), alternating SHA/PRNG source order within seeds. Shared feature timing is recorded identically for all three readouts per source."
+}
