@@ -1,6 +1,6 @@
 # Project SHA-NET
 
-**Mining ASICs for Low-Cost Language Models** · v0.3 · Research prototype · 2026-12-13
+**Mining ASICs for Low-Cost Language Models** · v0.4 · Research prototype · 2026-12-14
 
 ## Mission / 研究目的
 
@@ -29,6 +29,10 @@ v0.2 completed 20 CPU-only training runs (four modes × five seeds). Median held
 
 v0.3 screens nine architectures (16 combinations, 48 runs) and confirms selected configurations on three new seeds (9 runs). Median test byte perplexity: 4-layer SHA 21.3348, matched PRNG 20.9385, 8-layer dense 24.1092. These short-budget runs are not directly comparable to v0.2. The analytical hardware grid contains 11,664 scenarios; no device measurements or ASIC-specific acceleration claim.
 
+- [v0.4: online candidate generation and learned decision circuit](results/ONLINE_PATH_REPORT.md) · [25 CPU runs](results/online_paths.csv)
+
+v0.4 uses a new deduplicated technical-docstring corpus and refreshes SHA/PRNG path banks during training. Median test byte perplexity: SHA four-candidate 28.5541, PRNG four-candidate 28.0054, SHA single-path 26.2918, PRNG single-path 26.1140, PRNG single-path with twice the training steps 21.0049. The four-candidate design did not improve quality at fixed steps. Even zero-cost offload of the measured SHA bank work yields only 1.158x median speedup in this toy four-candidate workload. Real hardware, cost and energy remain untested. The project mission is unchanged; results do not establish LLM-scale feasibility or rule out other architectures.
+
 ## Reproduce
 
 Python 3.13.5 and PyTorch 2.10.0+cpu were used.
@@ -46,6 +50,11 @@ Run the architecture and hardware sensitivity experiments:
 
     python -m experiments.sweep
     python -m experiments.hardware_scenarios
+
+Run the v0.4 online experiment using the separate corpus:
+
+    pip install numpy==2.3.5 scikit-learn==1.8.0 sympy==1.14.0
+    OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -m experiments.online_paths --seeds 0 1 2 3 4
 
 ## Evaluation
 
